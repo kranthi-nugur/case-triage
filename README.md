@@ -24,27 +24,37 @@ High-volume civil and tenancy registries face severe operational bottlenecks at 
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│                   PRESENTATION LAYER (ui/app.py)                     │
-│  • Triage Queue & Priority Badges (P1–P4)   • Live AI Triage Panel   │
-│  • Intake Log & Officer Allocation Views    • SLA & AUD Exposure     │
+│                  PRESENTATION LAYER (Streamlit)                      │
+│  app.py          Banner, left navigation (queues, case lists,        │
+│                  "Lodged via"), summary cards and the Triage queue   │
+│  case_page.py    One case on its own page (opened from a case no.)   │
+│  branding.py     Banner, company logo and styling                    │
+│  .streamlit/     Colour theme                                        │
 └──────────────────────────────────┬───────────────────────────────────┘
-                                   │ Calls typed contracts
+                                   │ Each top tab is its own module
                                    ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│                   CORE APPLICATION LAYER (src/)                      │
-│  • src/schemas/contracts.py  ──► Pydantic v2 Validation & Hooks      │
-│  • src/agents/classifier.py  ──► Weighted Scoring & Missing Doc Audit│
-│                                  (OpenAI Structured Output + Fallback)│
+│                     TAB MODULES (Python + pandas)                    │
+│  allocation.py   Intake and Allocation tabs, team capacity           │
+│  rules.py        Rules tab: priority levels, score calculator, routes│
+│  reports.py      Reports tab: pending-case charts and summary        │
 └──────────────────────────────────┬───────────────────────────────────┘
-                                   │ Reads / Validates
+                                   │ Read only (pandas)
                                    ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│                  SYNTHETIC DATA LAYER (data/)                        │
-│  • cases_intake.csv  (Prioritized queues, AUD claims, SLA deadlines) │
-│  • intake_log.csv    (Incoming lodgments & document completeness)    │
-│  • registry_staff.csv (Registrar capacity & specialist routing)      │
+│                       SAMPLE DATA LAYER (data/)                      │
+│  cases_intake.csv    Cases: priority, score, SLA due, route, status, │
+│                      triage timings                                  │
+│  intake_log.csv      Applications received and who they went to      │
+│  registry_staff.csv  Officers, teams, active cases and capacity      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
+
+The app only reads the CSV files and never changes them. Triage scores and
+suggested routes come from the data. The Rules tab explains how they are
+worked out (Urgency 35, Vulnerability 25, SLA risk 25, Complexity 15) and has a
+calculator, but nothing is saved. There is no database, no login and no AI
+service: a person makes every decision.
 
 ---
 
@@ -83,34 +93,28 @@ civic-resolve-triage/
 ## 4. Quickstart & Local Setup
 
 ### Prerequisites
-- Python 3.11+
-- Virtual environment (`venv`)
+- Python 3.11 or newer
+- Git
 
 ### Installation & Run
 ```bash
 # 1. Clone the repository
-git clone https://github.com
-cd civic-resolve-triage
+git clone https://github.com/kranthi-nugur/case-triage.git
+cd case-triage
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
 source .venv/bin/activate        # On Windows: .venv\Scripts\Activate.ps1
 
-# 3. Install dependencies
+# 3. Install dependencies (Streamlit and pandas)
 pip install -r requirements.txt
 
-# 4. (Optional) Configure API key for live LLM structured outputs
-cp .env.example .env
-# Add OPENAI_API_KEY=sk-... inside .env (runs via deterministic fallback if omitted)
-
-# 5. Launch the Streamlit dashboard
-streamlit run ui/app.py
+# 4. Launch the portal
+streamlit run app.py
 ```
 
-### Running Automated Tests
-```bash
-pytest -v
-```
+Streamlit prints a local address, normally http://localhost:8501. Open it in
+your browser. No API keys or settings are needed.
 
 ---
 
