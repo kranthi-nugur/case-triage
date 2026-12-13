@@ -1,0 +1,9 @@
+officer_id,officer_name,role_title,assigned_list,weekly_capacity,active_cases,avg_turnaround_days,specialties
+REG-101,Maya Lin,Senior Triage Registrar,Residential tenancies,20,19,1.2,Urgent possession;Lockouts;Bond disputes
+REG-102,Liam O'Connor,Case Officer,Residential tenancies,20,18,1.5,Rent arrears;Urgent repairs;Fee waivers
+REG-103,Priya Nair,Senior Member,Civil claims,15,12,2.1,Building defects;Expert evidence
+REG-104,Daniel Mercer,Civil Registrar,Civil claims,15,11,1.9,Commercial leases;Consumer guarantees
+REG-105,Sophie Chen,Duty Member,Guardianship,12,8,0.8,Medical consent;Capacity;Safety flags
+REG-106,Marcus Vance,Guardianship Coordinator,Guardianship,12,7,1.4,Financial administration;Agency referrals
+REG-107,Claire Bennett,Planning Officer,Planning & environment,14,7,2.4,Heritage overlays;Permit objections
+REG-108,Arjun Patel,ADR Mediator,Mediation (All Lists),18,9,1.6,Compulsory conferences;Low-value ADR

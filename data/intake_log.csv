@@ -1,0 +1,11 @@
+intake_id,received_date,applicant_name,respondent_name,case_list,lodged_via,claim_amount_aud,docs_complete,assigned_officer,intake_status
+INT-9001,12-11-2026,Elena Rostova,Bayside Rentals Pty Ltd,Residential tenancies,Online portal,4500.0,True,Maya Lin,Routed to Triage
+INT-9002,12-11-2026,St Jude Metro Hospital,Estate of Arthur Pendelton,Guardianship,Referral (agency),0.0,True,Sophie Chen,Routed to Triage
+INT-9003,12-11-2026,David Kalu,Harbourview Property Group,Residential tenancies,Online portal,950.0,True,Liam O'Connor,Routed to Triage
+INT-9004,12-10-2026,Harpreet Singh,Apex Custom Homes Pty Ltd,Civil claims,Email / paper,16800.0,True,Priya Nair,Routed to Triage
+INT-9005,12-10-2026,Nadia Al-Mansoor,Metro South Realty,Residential tenancies,Email / paper,1850.0,False,Liam O'Connor,Held - Missing Lease
+INT-9006,12-10-2026,Thomas Gallagher,Westgate Auto Motors,Civil claims,Email / paper,8900.0,False,Daniel Mercer,Held - Missing Report
+INT-9007,12-09-2026,Mei-Ling Zhou,UrbanCore Developments,Planning & environment,Online portal,0.0,True,Claire Bennett,Routed to Triage
+INT-9008,12-09-2026,Callum Reid,Oakridge Strata & Leasing,Residential tenancies,Online portal,2400.0,True,Maya Lin,Routed to Triage
+INT-9009,12-08-2026,Fatima Haddad,Grandeur Events Melbourne,Civil claims,Online portal,3100.0,True,Arjun Patel,Assigned to ADR
+INT-9010,12-07-2026,Samuel Boateng,Greenfield Property Management,Residential tenancies,Online portal,1200.0,True,Arjun Patel,Assigned to ADR

@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#1d4ed8"
+backgroundColor = "#f4f6fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"
+borderColor = "#dbe1ea"
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+
+[client]
+# hides the "Deploy" button and developer menu
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
